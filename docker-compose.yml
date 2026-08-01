@@ -1,0 +1,17 @@
+services:
+  postgres:
+    image: postgres:16
+    container_name: clinic_appointment_db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: clinic
+      POSTGRES_USER: clinic_admin
+      POSTGRES_PASSWORD: clinic_admin_pw
+    ports:
+      - "5432:5432"
+    volumes:
+      - clinic_pgdata:/var/lib/postgresql/data
+      - ./sql:/docker-entrypoint-initdb.d
+
+volumes:
+  clinic_pgdata:
